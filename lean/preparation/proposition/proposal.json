@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a density matrix $X$ in an orthonormal reference basis $E$, let\n$$C_E(X)=1-\\sum_{e\\in E}\\langle e,\\sqrt X\\, e\\rangle^2,\\qquad\nQ_E(X)=1-C_E(X),$$\nwhere $\\sqrt X$ is the positive semidefinite square root.",
+      "id": "coherence",
+      "lean_fragment": "noncomputable def yuSkewCoherence {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : Matrix ι ι ℂ) : ℝ :=\n  1 - ∑ k, (CFC.sqrt ρ k k).re ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all $m,n\\in\\mathbb N$ with $mn\\ge 6$ and every density matrix $\\rho_{AB}$ on $\\mathbb C^m\\otimes\\mathbb C^n$, does",
+      "id": "joint_domain",
+      "lean_fragment": "  ∀ m n : ℕ, 6 ≤ m * n →\n    ∀ ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Density matrices are complex positive semidefinite matrices of trace one.",
+      "id": "density_hypothesis",
+      "lean_fragment": "(ρ.PosSemidef ∧ trace ρ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$",
+      "id": "marginal_a",
+      "lean_fragment": "fun a c => ∑ b, joint (a, b) (c, b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$",
+      "id": "marginal_b",
+      "lean_fragment": "fun b d => ∑ a, joint (a, b) (a, d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$Q_{E_A\\otimes E_B}(\\rho_{AB})\\le Q_{E_A}(\\rho_A)\\,Q_{E_B}(\\rho_B)$$",
+      "id": "polygamy_inequality",
+      "lean_fragment": "        1 - yuSkewCoherence ρ ≤\n          (1 - yuSkewCoherence (yuTraceRight ρ)) *\n          (1 - yuSkewCoherence (yuTraceLeft ρ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b7cbbae2abeb663f7529f79a538156db2fd6fe8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the dimension threshold, density condition, square-root coherence and both partial traces in finite product coordinates. A pinned TrureTuring declaration refutes this universal statement using a mixed state in dimensions two by three.",
+      "credit": "Chang-shui Yu gave the coherence formula in Lemma 1, proved the pure-state inequality in Theorem 2 and posed the mixed-state conjecture in §VIII and Appendix D. The formal disproof is due to TrureTuring.",
+      "motivation": "Yu’s pure-state polygamy relation links the coherence of a bipartite state to the coherences of its two reductions. The conjecture asks whether the same relation holds for mixed states in total dimension at least six.",
+      "statement": "For a density matrix $X$ in an orthonormal reference basis $E$, let\n$$C_E(X)=1-\\sum_{e\\in E}\\langle e,\\sqrt X\\, e\\rangle^2,\\qquad\nQ_E(X)=1-C_E(X),$$\nwhere $\\sqrt X$ is the positive semidefinite square root. Fix local reference bases $E_A,E_B$ for $\\mathbb C^m,\\mathbb C^n$ and use their product basis for the joint state. Given a joint density matrix $\\rho_{AB}$, set $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$.\n\nFor all $m,n\\in\\mathbb N$ with $mn\\ge 6$ and every density matrix $\\rho_{AB}$ on $\\mathbb C^m\\otimes\\mathbb C^n$, does\n$$Q_{E_A\\otimes E_B}(\\rho_{AB})\\le Q_{E_A}(\\rho_A)\\,Q_{E_B}(\\rho_B)$$\nhold? Yu’s Theorem 2 establishes this inequality for pure states. The conjecture asks whether it extends to arbitrary mixed states at the stated total dimension.",
+      "title": "Yu’s mixed-state skew-information coherence polygamy conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 用有限乘积坐标明确维数下界、密度矩阵条件、平方根相干量和两种偏迹。TrureTuring 的固定声明用二乘三维的混合态否证该全称式。",
+      "credit": "Chang-shui Yu 在引理 1 给出相干量，在定理 2 证明纯态不等式，并在第 VIII 节和附录 D 提出混合态猜想。形式化否证归功于 TrureTuring。",
+      "motivation": "Yu 的纯态多配不等式联系联合态在乘积基中的相干性与两个约化态在对应局部基中的相干性。猜想检验总维数至少为六时任意混合态是否也满足该不等式。",
+      "statement": "对正交归一参考基 $E$ 中表示的密度矩阵 $X$，定义\n$$C_E(X)=1-\\sum_{e\\in E}\\langle e,\\sqrt X\\, e\\rangle^2,\\qquad\nQ_E(X)=1-C_E(X),$$\n其中 $\\sqrt X$ 是正半定平方根。固定 $\\mathbb C^m,\\mathbb C^n$ 的局部参考基 $E_A,E_B$，联合态采用相应的乘积基。对联合密度矩阵 $\\rho_{AB}$，令 $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$，$\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$。\n\n对所有满足 $mn\\ge 6$ 的 $m,n\\in\\mathbb N$ 及 $\\mathbb C^m\\otimes\\mathbb C^n$ 上的每个密度矩阵 $\\rho_{AB}$，是否总有\n$$Q_{E_A\\otimes E_B}(\\rho_{AB})\\le Q_{E_A}(\\rho_A)\\,Q_{E_B}(\\rho_B)$$\n成立？Yu 在定理 2 中证明了纯态情形。猜想问的是，在给定的总维数范围内，是否可以推广到任意混合态。",
+      "title": "Yu 的双体混合态斜信息相干性多配性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174553-F052-YuMixedSkewCoherencePolygamy",
+  "review_scope": {
+    "boundary_cases": "Total dimension six is included and a zero factor fails the bound. One-dimensional factors give equality, and pure inputs are covered by Theorem 2.",
+    "correspondence": {
+      "conclusion": "Joint Q computed in the product basis is at most the product of the two marginal Q values in the corresponding local bases.",
+      "correspondence": "Finite product coordinates carry each reference-basis diagonal entry, the density conditions and the partial traces to the exact Lean expressions.",
+      "definitions": "Equation (2) gives C through the positive square root, Q is the complement of C, and the reductions trace out B and A respectively.",
+      "hypotheses": "The two natural dimensions multiply to at least six, and the joint complex matrix is positive semidefinite with trace one.",
+      "reviewer": "site-review-wyReiWrGiMyBW9lwAod4x7pccSGMRNBncn_h7UUwD_4",
+      "scope": "The conjecture is the bipartite mixed-state extension of Eq. (29). Theorem 2 covers pure states, and Corollaries 1 and 2 give modified bounds.",
+      "source_statement": "Yu’s §VIII and Appendix D ask whether Theorem 2 extends to bipartite mixed states in total dimension at least six."
+    },
+    "dependencies": "The paper correspondence uses Lemma 1, Theorem 2, §VIII and Appendix D. The definitions in Lean use Mathlib finite matrix sums, traces and continuous functional calculus.",
+    "domains": "The joint matrix is complex with indices Fin m × Fin n. The reductions have indices Fin m and Fin n, and each coherence is real.",
+    "nonvacuity": "The pair of local dimensions two and three meets the bound and the normalized identity on the product is an admissible mixed state.",
+    "preparer": "site-publication-0b7cbbae2abeb663f7529f79a538156db2fd6fe8",
+    "reviewer": "site-review-wyReiWrGiMyBW9lwAod4x7pccSGMRNBncn_h7UUwD_4",
+    "source_sha256": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83",
+    "target_digest": "b4a772167863416353921a2b4c463ee9ff9bb673485aae4faf6d103c07ee2c85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chang-shui Yu"
+    ],
+    "locator": "PDF p. 9, §VIII (Discussion and Conclusions), first paragraph, beginning the conjecture “However, we would like to conjecture that it could hold”. PDF p. 12, Appendix D (The conjecture), repeats the same conjecture in its final sentence. The inequality is Theorem 2, Eq. (29), p. 5, with the coherence in Lemma 1, Eq. (2), p. 2.",
+    "path": "README.md",
+    "prior_credit": "Chang-shui Yu posed the dimension-at-least-six extension in §VIII and Appendix D in 2017. TrureTuring formalized the refutation with a two-by-three mixed state in the pinned Lean declaration.",
+    "revision": "0b7cbbae2abeb663f7529f79a538156db2fd6fe8",
+    "sha256": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83"
+  },
+  "source_digest": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83",
+  "sources": {
+    "README.md": {
+      "sha256": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Yu's skew-information coherence in the given reference basis. -/\nnoncomputable def yuSkewCoherence {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : Matrix ι ι ℂ) : ℝ :=\n  1 - ∑ k, (CFC.sqrt ρ k k).re ^ 2\n\n/-- Trace over the right subsystem, retaining the left subsystem. -/\nnoncomputable def yuTraceRight {A B : Type*} [Fintype B]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, joint (a, b) (c, b)\n\n/-- Trace over the left subsystem, retaining the right subsystem. -/\nnoncomputable def yuTraceLeft {A B : Type*} [Fintype A]\n    (joint : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, joint (a, b) (a, d)\n\n/-- Yu's conjectured mixed-state inequality in total dimension at least six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 6 ≤ m * n →\n    ∀ ρ : Matrix (Fin m × Fin n) (Fin m × Fin n) ℂ,\n      (ρ.PosSemidef ∧ trace ρ = 1) →\n        1 - yuSkewCoherence ρ ≤\n          (1 - yuSkewCoherence (yuTraceRight ρ)) *\n          (1 - yuSkewCoherence (yuTraceLeft ρ))\n",
+    "state": "preparing",
+    "target_digest": "b4a772167863416353921a2b4c463ee9ff9bb673485aae4faf6d103c07ee2c85"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想检验总维数下界能否使纯态多配关系推广到混合态，约束联合态与两个约化态在相容参考基中的相干性。"
         }
       },
+      "review": {
+        "boundary_cases": "Total dimension six is included and a zero factor fails the bound. One-dimensional factors give equality, and pure inputs are covered by Theorem 2.",
+        "correspondence": {
+          "conclusion": "Joint Q computed in the product basis is at most the product of the two marginal Q values in the corresponding local bases.",
+          "correspondence": "Finite product coordinates carry each reference-basis diagonal entry, the density conditions and the partial traces to the exact Lean expressions.",
+          "definitions": "Equation (2) gives C through the positive square root, Q is the complement of C, and the reductions trace out B and A respectively.",
+          "hypotheses": "The two natural dimensions multiply to at least six, and the joint complex matrix is positive semidefinite with trace one.",
+          "reviewer": "site-review-wyReiWrGiMyBW9lwAod4x7pccSGMRNBncn_h7UUwD_4",
+          "scope": "The conjecture is the bipartite mixed-state extension of Eq. (29). Theorem 2 covers pure states, and Corollaries 1 and 2 give modified bounds.",
+          "source_statement": "Yu’s §VIII and Appendix D ask whether Theorem 2 extends to bipartite mixed states in total dimension at least six."
+        },
+        "dependencies": "The paper correspondence uses Lemma 1, Theorem 2, §VIII and Appendix D. The definitions in Lean use Mathlib finite matrix sums, traces and continuous functional calculus.",
+        "domains": "The joint matrix is complex with indices Fin m × Fin n. The reductions have indices Fin m and Fin n, and each coherence is real.",
+        "evidence": {
+          "audit_sha256": "7b86c41a450947048491655fcd63d2750402fc2a405f5d5b41f15fd7bd1e6343",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f8253f751e540d93565cd3980c879a254de80b4bb0624de2d8b49ffd63f7b9dd"
+        },
+        "nonvacuity": "The pair of local dimensions two and three meets the bound and the normalized identity on the product is an admissible mixed state.",
+        "preparer": "site-publication-0b7cbbae2abeb663f7529f79a538156db2fd6fe8",
+        "reviewer": "site-review-wyReiWrGiMyBW9lwAod4x7pccSGMRNBncn_h7UUwD_4",
+        "source_sha256": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83",
+        "target_digest": "b4a772167863416353921a2b4c463ee9ff9bb673485aae4faf6d103c07ee2c85"
+      },
       "source": {
         "authors": [
           "Chang-shui Yu"
@@ -34,7 +58,7 @@
         "revision": "0b7cbbae2abeb663f7529f79a538156db2fd6fe8",
         "sha256": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4a772167863416353921a2b4c463ee9ff9bb673485aae4faf6d103c07ee2c85"
     }
   }
