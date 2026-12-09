@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive square root is defined for singular density matrices, including projections representing pure states.",
+      "clause": "coherence",
+      "conclusion": "Lean returns one minus the sum of squares. The inequality takes its complement Q for each of the three matrices.",
+      "definitions": "Equation (2) sums squared diagonal entries of the positive square root. The root is Hermitian, so Lean’s real-part operation gives the same entry.",
+      "dependencies": "The Lean expression uses a finite sum of the real diagonal entries of CFC.sqrt squared, with the square applied term by term.",
+      "hypotheses": "Positive semidefiniteness supplies the positive square root, and the two reduced density matrices inherit positive semidefiniteness.",
+      "nonvacuity": "For a diagonal positive semidefinite matrix of trace one the sum of squared root diagonal entries is one, giving zero coherence.",
+      "quantifiers": "The same coherence function applies to each admissible joint matrix and to both of its two reduced density matrices.",
+      "scope_and_credit": "Yu gives C in Lemma 1, Eq. (2). Q is the manuscript’s shorthand for the complement used in Yu’s Eq. (29).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Total dimension six is included. Zero factors fail the bound. A one-dimensional factor reduces the inequality to equality.",
+      "clause": "joint_domain",
+      "conclusion": "The conjecture asks for the same inequality on all these joint product spaces with the associated two marginal spaces.",
+      "definitions": "The coordinates of the tensor product of the fixed local orthonormal bases are indexed by Fin m × Fin n.",
+      "dependencies": "Local orthonormal bases give finite coordinate matrices. Coordinate identification preserves positivity, trace, and the indicated partial traces.",
+      "hypotheses": "The dimension condition is the joint product m times n being at least six, as in §VIII and Appendix D.",
+      "nonvacuity": "Local dimensions two and three meet the bound and their product space admits both pure and mixed density matrices.",
+      "quantifiers": "Both natural dimensions are universal, followed by every joint density matrix for each pair satisfying the product bound.",
+      "scope_and_credit": "Yu poses the total-dimension conjecture twice, and the Appendix D captions name product dimensions for the joint state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular and full-rank density matrices are included. The rank-one inputs are the pure-state cases of Theorem 2.",
+      "clause": "density_hypothesis",
+      "conclusion": "The inequality applies to every admissible joint matrix and compares its coherence complement with those of its reductions.",
+      "definitions": "A density matrix has a positive semidefinite matrix and a trace equal to one, implemented by PosSemidef and Matrix.trace.",
+      "dependencies": "The marginal quadratic forms sum the joint quadratic forms over a local basis, and the full trace sums the same diagonal entries.",
+      "hypotheses": "The joint matrix must meet both conjuncts. Each partial trace preserves positive semidefiniteness and trace.",
+      "nonvacuity": "The identity divided by six on the product of local dimensions two and three is a mixed density matrix.",
+      "quantifiers": "The hypothesis limits the universal matrix quantifier to complex density matrices on the chosen product space.",
+      "scope_and_credit": "Yu uses density matrices in Lemma 1 and Appendix D, where the generated positive matrices are normalized by their trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If B has dimension one the sum contains one term, with the joint matrix identified with its A reduction.",
+      "clause": "marginal_a",
+      "conclusion": "The first marginal factor in the formal inequality uses the A reduced density matrix, as in Theorem 2.",
+      "definitions": "The same B index occurs in both positions of the matrix entry. The result retains the pair of A indices.",
+      "dependencies": "The finite sum over B is precisely the coordinate partial trace over B used to obtain the A subsystem.",
+      "hypotheses": "The joint matrix is a density matrix in the product basis, so tracing out B gives a density matrix in the chosen A basis.",
+      "nonvacuity": "For a product of two trace-one matrices this sum gives the A factor, realizing the stated reduction.",
+      "quantifiers": "For each pair of A entries the right trace sums all B coordinates along the B diagonal.",
+      "scope_and_credit": "Yu’s Theorem 2 and Appendix D use the A reduced density matrix. The frozen text supplies its standard trace notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If A has dimension one the sum contains one term, with the joint matrix identified with its B reduction.",
+      "clause": "marginal_b",
+      "conclusion": "The second marginal factor in the formal inequality uses the B reduced density matrix, as in Theorem 2.",
+      "definitions": "The same A index occurs in both positions of the matrix entry. The result retains the pair of B indices.",
+      "dependencies": "The finite sum over A is precisely the coordinate partial trace over A used to obtain the B subsystem.",
+      "hypotheses": "The joint matrix is a density matrix in the product basis, so tracing out A gives a density matrix in the chosen B basis.",
+      "nonvacuity": "For a product of two trace-one matrices this sum gives the B factor, realizing the stated reduction.",
+      "quantifiers": "For each pair of B entries the left trace sums all A coordinates along the A diagonal.",
+      "scope_and_credit": "Yu’s Theorem 2 and Appendix D use the B reduced density matrix. The frozen text supplies its standard trace notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality and the dimension-six boundary, while Theorem 2 gives its pure-state cases.",
+      "clause": "polygamy_inequality",
+      "conclusion": "The joint Q is at most the product of the A and B values of Q. The displayed non-strict inequality and Lean direction agree.",
+      "definitions": "Each Q is the complement of C in the product basis for the joint state and in the corresponding local basis for each reduced state.",
+      "dependencies": "The conjecture uses Eq. (2) and Eq. (29). The quantity plotted in Appendix D is the right-hand side minus the left-hand side.",
+      "hypotheses": "The product dimension threshold and the positive semidefinite trace-one density condition specify the domain of the extension.",
+      "nonvacuity": "The conjectured range contains mixed states on a product of dimensions two and three, the very dimensions of the pinned refutation.",
+      "quantifiers": "The inequality is required at every allowed pair of natural dimensions and for every joint density matrix at that pair.",
+      "scope_and_credit": "Yu proves Eq. (29) for pure states and conjectures its mixed extension. TrureTuring supplies the pinned formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f8253f751e540d93565cd3980c879a254de80b4bb0624de2d8b49ffd63f7b9dd",
+  "repository": "lean4human/L4H-20261209-174553-F052-YuMixedSkewCoherencePolygamy",
+  "reviewer_operation": "site-review-wyReiWrGiMyBW9lwAod4x7pccSGMRNBncn_h7UUwD_4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of §VIII and the final sentence of Appendix D ask the same question about the form of Theorem 2 for bipartite mixed states of total dimension at least six. The manuscript and Lean formalize Lemma 1, Eq. (2), the compatible product and local bases, partial traces over both factors, and the non-strict inequality in Theorem 2, Eq. (29). The product dimensions in the Appendix D figures fix the meaning of N. Positive semidefiniteness and unit trace give the density-matrix domain. The rank-one cases in the universal formulation already satisfy Theorem 2. The dimension-four example and Corollaries 1 and 2 have their own scopes, so the dimension-six mixed extension is the single open conjecture in this version.",
+  "source_digest": "f2f0a8c3bab479ffbda4a982b504e909e9fdc1d780fd426e299b4698c14e2c83",
+  "target_id": "proposition"
+}
